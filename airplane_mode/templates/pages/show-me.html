@@ -1,0 +1,16 @@
+<!-- File: show_me.html (Web Template or Page Template) -->
+{% set color = frappe.form_dict.color or 'black' %}
+<style>
+    .box {
+    width: 500px;
+    height: 200px;
+    background-color: {{ color }};
+    }
+</style>
+<div class="box"> This box is {{ color }}. </div>
+<div>
+    Try changing the color in the URL:<br>
+    <a href="?color=red">red</a> <br>
+    <a href="?color=green">green</a> <br>
+    <a href="?color=blue">blue</a>
+</div>

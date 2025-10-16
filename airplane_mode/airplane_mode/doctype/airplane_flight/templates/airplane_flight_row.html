@@ -1,0 +1,54 @@
+<style>
+  .flight-list {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    padding: 1rem;
+  }
+
+  .flight-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 1rem 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .flight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  }
+
+  .flight-card h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    color: #111827;
+  }
+
+  .flight-card p {
+    margin: 0.25rem 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+  }
+
+  .flight-card a {
+    display: inline-block;
+    margin-top: 0.75rem;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 500;
+  }
+
+  .flight-card a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="flight-list">
+  <div class="flight-card">
+    <h4>{{ doc.airplane }}</h4>
+    <p><b>{{ doc.source_airport_code }}</b> → <b>{{ doc.destination_airport_code }}</b></p>
+    <p>{{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") }} | {{ doc.time_of_departure }} | {{ frappe.utils.format_duration(doc.duration) }}</p>
+    <a href="{{ doc.route }}">View Flight →</a>
+  </div>
+</div>

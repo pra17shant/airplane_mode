@@ -1,0 +1,4 @@
+<b>Notification about Scheduled</b>
+Flight {{ doc.name }} ({{ doc.airplane }}) is scheduled to depart tomorrow!
+From {{ doc.source_airport_code }} → {{ doc.destination_airport_code }}
+Departure: {{ frappe.utils.format_date(doc.date_of_departure, "d MMM, YYYY") }} {{ doc.time_of_departure }}

@@ -1,0 +1,4 @@
+/* Hide all up-right arrow icons */
+svg.es-icon use[href="#es-line-arrow-up-right"] {
+  display: none !important;
+}

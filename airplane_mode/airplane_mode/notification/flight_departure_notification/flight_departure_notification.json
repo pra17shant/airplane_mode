@@ -1,0 +1,31 @@
+{
+ "attach_print": 0,
+ "channel": "System Notification",
+ "condition": "doc.status == \"Scheduled\"",
+ "creation": "2025-10-09 23:10:15.710862",
+ "date_changed": "date_of_departure",
+ "days_in_advance": 1,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Airplane Flight",
+ "enabled": 1,
+ "event": "Days Before",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<b>Notification about Scheduled</b>\nFlight {{ doc.name }} ({{ doc.airplane }}) is scheduled to depart tomorrow!\nFrom {{ doc.source_airport_code }} \u2192 {{ doc.destination_airport_code }}\nDeparture: {{ frappe.utils.format_date(doc.date_of_departure, \"d MMM, YYYY\") }} {{ doc.time_of_departure }}",
+ "message_type": "HTML",
+ "modified": "2025-10-09 23:12:45.963075",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Flight Departure Notification",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner",
+   "receiver_by_role": "System Manager"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "{{airplane}} - Departs in 24 hours!"
+}
